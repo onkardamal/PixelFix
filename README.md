@@ -23,9 +23,9 @@ Live demo: https://pixel-fix.vercel.app
 
 ## Data
 
-All records live in the `INSTITUTIONS` array in `script.js`. It holds 75 hand-written entries across 24 states: 30 colleges, 20 public schools and 25 private schools. Nothing is fetched from NCES or any API.
+All records live in the `INSTITUTIONS` array in `script.js`. It holds 75 hand-written entries across 23 states and the District of Columbia: 30 colleges, 20 public schools and 25 private schools. Nothing is fetched from NCES or any API.
 
-The counts shown in the hero, the stats bar and the about section are taken from this sample (for example 20 public schools, 24 states, and 865,980 students as the sum of the sample's enrollment values). They are not national figures. The enrollment values were entered by hand and have not been checked against NCES.
+The counts shown in the hero, the stats bar and the about section are taken from this sample (for example 20 public schools, 24 locations counting DC, and 865,980 students as the sum of the sample's enrollment values). They are not national figures. The enrollment values were entered by hand and have not been checked against NCES.
 
 ## Tech stack
 
