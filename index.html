@@ -3,26 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="NCES EduLocator — Search 127,000+ public schools, private schools, and colleges across the United States." />
+  <meta name="description" content="An unofficial front-end redesign concept of the NCES EduLocator: search, filters, state map, comparison and CSV export, running on a small sample dataset." />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#1B2D5B" />
-  <title>NCES EduLocator | National Center for Education Statistics</title>
+  <title>PixelFix: NCES EduLocator redesign (unofficial concept)</title>
 
-  <!-- Canonical URL: replace with your final production domain -->
-  <link rel="canonical" href="https://example.com/" />
+  <link rel="canonical" href="https://pixel-fix.vercel.app/" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="NCES EduLocator | Search for Schools and Colleges" />
-  <meta property="og:description" content="Search public schools, private schools, and colleges across the United States using NCES-style data exploration." />
-  <meta property="og:url" content="https://example.com/" />
-  <meta property="og:image" content="https://example.com/og-image.png" />
+  <meta property="og:title" content="PixelFix: NCES EduLocator redesign (unofficial concept)" />
+  <meta property="og:description" content="An unofficial redesign concept of the NCES EduLocator. Sample data only. Not affiliated with NCES or the U.S. government." />
+  <meta property="og:url" content="https://pixel-fix.vercel.app/" />
 
   <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="NCES EduLocator | Search for Schools and Colleges" />
-  <meta name="twitter:description" content="Interactive school and college finder with filters, state map, compare view, and export." />
-  <meta name="twitter:image" content="https://example.com/og-image.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="PixelFix: NCES EduLocator redesign (unofficial concept)" />
+  <meta name="twitter:description" content="Interactive school and college finder concept with filters, state map, compare view and export. Sample data only." />
 
   <!-- Icons + PWA metadata -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -45,13 +42,9 @@
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "name": "NCES EduLocator",
-      "url": "https://example.com/",
-      "description": "Search and compare schools and colleges across the United States.",
-      "publisher": {
-        "@type": "Organization",
-        "name": "National Center for Education Statistics"
-      }
+      "name": "PixelFix: NCES EduLocator redesign (unofficial concept)",
+      "url": "https://pixel-fix.vercel.app/",
+      "description": "An unofficial front-end redesign concept of the NCES EduLocator, using sample data."
     }
   </script>
 
@@ -62,64 +55,36 @@
 <input id="fType" type="hidden" value="" />
 
 <!-- ═══════════════════════════════════════════════════════
-     OFFICIAL GOVERNMENT BANNER
+     DISCLAIMER BANNER (unofficial concept)
 ═══════════════════════════════════════════════════════ -->
 <div class="gov-banner-bar" role="banner">
   <div style="max-width:1280px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
     <span style="display:flex;align-items:center;gap:6px;">
-      <!-- US Flag SVG inline (simplified) -->
-      <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" style="flex-shrink:0;">
-        <rect width="18" height="12" fill="#B22234"/>
-        <rect y="1" width="18" height="1" fill="#fff"/>
-        <rect y="3" width="18" height="1" fill="#fff"/>
-        <rect y="5" width="18" height="1" fill="#fff"/>
-        <rect y="7" width="18" height="1" fill="#fff"/>
-        <rect y="9" width="18" height="1" fill="#fff"/>
-        <rect y="11" width="18" height="1" fill="#fff"/>
-        <rect width="7" height="7" fill="#3C3B6E"/>
-        <g fill="#fff" font-size="3" font-family="sans-serif">
-          <text x="1" y="3">★★★</text><text x="1" y="6">★★★</text>
-        </g>
-      </svg>
-      An official website of the United States government
+      Unofficial design concept. Not affiliated with NCES or the U.S. government.
     </span>
     <button id="bannerToggle" class="gov-banner-toggle" aria-expanded="false" aria-controls="bannerPanel">
-      Here's how you know ▾
+      About this demo ▾
     </button>
   </div>
 </div>
 <!-- Expandable "how you know" panel -->
-<div id="bannerPanel" class="gov-banner-panel" role="region" aria-label="Official website information">
-  <div style="max-width:1280px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:24px;">
-    <div class="gov-panel-col">
-      <span class="icon">🔒</span>
-      <div>
-        <strong style="color:#1b1b1b;font-size:13px;">Official .gov websites use HTTPS</strong>
-        <p style="margin:4px 0 0;color:#444;font-size:12px;line-height:1.5;">A <strong>lock</strong> (<span style="font-family:monospace;">🔒</span>) or <strong>https://</strong> means you've safely connected to a .gov website. Share sensitive information only on official, secure websites.</p>
-      </div>
-    </div>
-    <div class="gov-panel-col">
-      <span class="icon">🏛️</span>
-      <div>
-        <strong style="color:#1b1b1b;font-size:13px;">Official websites use .gov</strong>
-        <p style="margin:4px 0 0;color:#444;font-size:12px;line-height:1.5;">A <strong>.gov</strong> website belongs to an official government organisation in the United States.</p>
-      </div>
-    </div>
+<div id="bannerPanel" class="gov-banner-panel" role="region" aria-label="About this demo">
+  <div style="max-width:1280px;margin:0 auto;padding:0 24px;">
+    <p style="margin:4px 0;color:#444;font-size:12px;line-height:1.5;"><strong>PixelFix</strong> is an independent front-end redesign exercise of the NCES EduLocator interface. It is not an NCES or U.S. government website, uses a small hand-written sample dataset (75 institutions), and does not query official NCES data.</p>
   </div>
 </div>
-
 <!-- ═══════════════════════════════════════════════════════
      NAVIGATION
 ═══════════════════════════════════════════════════════ -->
 <nav class="site-nav" id="navbar" role="navigation" aria-label="Primary navigation">
   <div class="site-nav-inner">
-    <a href="#" class="nav-brand" aria-label="NCES EduLocator home">
+    <a href="#" class="nav-brand" aria-label="PixelFix home">
       <div class="nav-seal" aria-hidden="true">
-        <i class="fas fa-landmark"></i>
+        <i class="fas fa-pen-ruler"></i>
       </div>
       <div>
-        <div class="nav-title">NCES EduLocator</div>
-        <div class="nav-subtitle">U.S. Department of Education</div>
+        <div class="nav-title">PixelFix</div>
+        <div class="nav-subtitle">EduLocator redesign concept (unofficial)</div>
       </div>
     </a>
 
@@ -127,8 +92,8 @@
       <a href="#" class="nav-link active" aria-current="page">Home</a>
       <a href="#mainContent" class="nav-link">Search</a>
       <a href="#about" class="nav-link">About</a>
-      <a href="https://nces.ed.gov/" target="_blank" rel="noopener noreferrer" class="nav-link" title="NCES main website">
-        NCES.gov <i class="fas fa-external-link-alt" style="font-size:9px;opacity:.6;"></i>
+      <a href="https://nces.ed.gov/" target="_blank" rel="noopener noreferrer" class="nav-link" title="Official NCES website (external)">
+        Official NCES site <i class="fas fa-external-link-alt" style="font-size:9px;opacity:.6;"></i>
       </a>
     </nav>
 
@@ -154,35 +119,34 @@
     <!-- Left: Headline + stats -->
     <div class="hero-left reveal">
       <div class="hero-badge">
-        <i class="fas fa-landmark" aria-hidden="true"></i>
-        National Center for Education Statistics
+        <i class="fas fa-pen-ruler" aria-hidden="true"></i>
+        Redesign concept &middot; sample data
       </div>
       <h1 class="hero-title" id="heroTitle">
         Search for<br><span>Schools &amp; Colleges</span><br>Across America
       </h1>
       <p class="hero-sub">
-        Explore over 127,000 public schools, private schools, and colleges
-        in all 50 states and territories — from the NCES official database.
+        Search, filter and compare a sample set of public schools, private schools and colleges. A redesign concept, not official NCES data.
       </p>
       <div class="hero-stats-inline">
         <div class="hero-stat">
-          <div class="hero-stat-num">87K+</div>
-          <div class="hero-stat-lbl">Public Schools</div>
+          <div class="hero-stat-num">20</div>
+          <div class="hero-stat-lbl">Sample public schools</div>
         </div>
         <div class="hero-divider"></div>
         <div class="hero-stat">
-          <div class="hero-stat-num">33K+</div>
-          <div class="hero-stat-lbl">Private Schools</div>
+          <div class="hero-stat-num">25</div>
+          <div class="hero-stat-lbl">Sample private schools</div>
         </div>
         <div class="hero-divider"></div>
         <div class="hero-stat">
-          <div class="hero-stat-num">6K+</div>
-          <div class="hero-stat-lbl">Colleges</div>
+          <div class="hero-stat-num">30</div>
+          <div class="hero-stat-lbl">Sample colleges</div>
         </div>
         <div class="hero-divider"></div>
         <div class="hero-stat">
-          <div class="hero-stat-num">49M+</div>
-          <div class="hero-stat-lbl">Students</div>
+          <div class="hero-stat-num">24</div>
+          <div class="hero-stat-lbl">States in sample</div>
         </div>
       </div>
     </div>
@@ -235,27 +199,27 @@
   <div class="stats-inner">
     <div class="stat-item reveal">
       <div class="stat-icon">🏫</div>
-      <div class="stat-num stat-blue"><span data-target="87652">0</span></div>
+      <div class="stat-num stat-blue"><span data-target="20">0</span></div>
       <div class="stat-lbl">Public Schools</div>
-      <div class="stat-note">Source: NCES, CCD 2024</div>
+      <div class="stat-note">In the sample dataset</div>
     </div>
     <div class="stat-item reveal">
       <div class="stat-icon">🎓</div>
-      <div class="stat-num stat-navy"><span data-target="33619">0</span></div>
+      <div class="stat-num stat-navy"><span data-target="25">0</span></div>
       <div class="stat-lbl">Private Schools</div>
-      <div class="stat-note">Source: NCES, PSS 2024</div>
+      <div class="stat-note">In the sample dataset</div>
     </div>
     <div class="stat-item reveal">
       <div class="stat-icon">🏛️</div>
-      <div class="stat-num stat-gold"><span data-target="6093">0</span></div>
-      <div class="stat-lbl">Degree-Granting Colleges</div>
-      <div class="stat-note">Source: NCES, IPEDS 2024</div>
+      <div class="stat-num stat-gold"><span data-target="30">0</span></div>
+      <div class="stat-lbl">Colleges</div>
+      <div class="stat-note">In the sample dataset</div>
     </div>
     <div class="stat-item reveal">
       <div class="stat-icon">👩‍🎓</div>
-      <div class="stat-num stat-red"><span data-target="49600000">0</span></div>
+      <div class="stat-num stat-red"><span data-target="865980">0</span></div>
       <div class="stat-lbl">Students Enrolled</div>
-      <div class="stat-note">PreK–Grade 12 + Higher Ed</div>
+      <div class="stat-note">Sum of the sample records (hand-entered)</div>
     </div>
   </div>
 </div>
@@ -399,9 +363,7 @@
     <div style="padding:12px 16px;background:var(--bg);border-top:1px solid var(--border);">
       <p style="font-size:10px;color:var(--text-muted);margin:0;line-height:1.6;">
         <i class="fas fa-info-circle" style="color:var(--blue);margin-right:4px;"></i>
-        <strong>Data source:</strong> NCES Common Core of Data (CCD), Private School Survey (PSS),
-        and Integrated Postsecondary Education Data System (IPEDS), 2024.
-        Sample data shown for demonstration.
+        <strong>Data:</strong> 75 hand-written sample records, modelled on the kinds of fields NCES publishes (CCD, PSS, IPEDS). Not official data.
       </p>
     </div>
   </aside>
@@ -437,7 +399,7 @@
         </div>
         <div class="results-source">
           <i class="fas fa-database" style="font-size:10px;margin-right:3px;color:var(--text-muted);"></i>
-          NCES EduLocator · Data updated January 2024
+          PixelFix · Sample data (demo)
         </div>
       </div>
       <div class="toolbar-right">
@@ -511,35 +473,32 @@
   <div class="about-inner">
     <!-- Left: text -->
     <div class="reveal">
-      <p class="about-kicker"><i class="fas fa-landmark" aria-hidden="true"></i> About This Tool</p>
+      <p class="about-kicker"><i class="fas fa-circle-info" aria-hidden="true"></i> About This Demo</p>
       <h2 class="about-title" id="aboutTitle">
-        <em>Official data</em> from the<br>nation's education authority
+        <em>A redesign concept</em><br>inspired by the NCES locator
       </h2>
       <p class="about-text">
-        The NCES EduLocator is powered by three authoritative federal data collections:
-        the Common Core of Data (public schools), Private School Survey (private schools),
-        and the Integrated Postsecondary Education Data System (colleges and universities).
+        The real NCES locator draws on three federal collections: the Common Core of Data (public schools), the Private School Survey (private schools) and IPEDS (colleges and universities). This demo only imitates that structure with sample records.
       </p>
       <p class="about-text">
-        All records are verified and updated annually by the National Center for Education
-        Statistics — a part of the U.S. Department of Education's Institute of Education Sciences.
+        For real figures, use the official locator at nces.ed.gov.
       </p>
       <div class="about-grid">
         <div class="about-stat-box">
-          <div class="about-stat-num">1867</div>
-          <div class="about-stat-lbl">NCES Established</div>
+          <div class="about-stat-num">75</div>
+          <div class="about-stat-lbl">Sample records</div>
         </div>
         <div class="about-stat-box">
-          <div class="about-stat-num">156 yrs</div>
-          <div class="about-stat-lbl">Serving America</div>
+          <div class="about-stat-num">3</div>
+          <div class="about-stat-lbl">Institution types</div>
         </div>
         <div class="about-stat-box">
-          <div class="about-stat-num">50</div>
-          <div class="about-stat-lbl">States Covered</div>
+          <div class="about-stat-num">24</div>
+          <div class="about-stat-lbl">States in sample</div>
         </div>
         <div class="about-stat-box">
-          <div class="about-stat-num">100%</div>
-          <div class="about-stat-lbl">Free to Access</div>
+          <div class="about-stat-num">0</div>
+          <div class="about-stat-lbl">Build steps or backend</div>
         </div>
       </div>
     </div>
@@ -591,47 +550,22 @@
 <footer class="site-footer" role="contentinfo">
   <div class="footer-inner">
 
-    <!-- Official agency row -->
-    <div style="display:flex;align-items:center;gap:16px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:32px;flex-wrap:wrap;">
-      <div style="display:flex;align-items:center;gap:10px;">
-        <div style="width:44px;height:44px;background:var(--blue);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🏛️</div>
-        <div>
-          <div style="font-size:13px;font-weight:700;color:#fff;">U.S. Department of Education</div>
-          <div style="font-size:11px;color:rgba(255,255,255,.45);">Institute of Education Sciences (IES)</div>
-        </div>
-      </div>
-      <div style="width:1px;height:32px;background:rgba(255,255,255,.15);"></div>
-      <div>
-        <div style="font-size:12px;font-weight:700;color:rgba(255,255,255,.7);">National Center for Education Statistics</div>
-        <div style="font-size:11px;color:rgba(255,255,255,.4);">Established 1867 · Washington, D.C. 20208</div>
-      </div>
-      <div style="margin-left:auto;">
-        <a href="https://nces.ed.gov/" target="_blank" rel="noopener noreferrer"
-           style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:7px 14px;color:rgba(255,255,255,.75);font-size:12px;font-weight:600;text-decoration:none;transition:all .15s;"
-           onmouseover="this.style.background='rgba(255,255,255,.15)'" onmouseout="this.style.background='rgba(255,255,255,.08)'">
-          <i class="fas fa-external-link-alt" style="font-size:10px;"></i> Visit NCES.gov
-        </a>
-      </div>
-    </div>
-
     <div class="footer-top">
       <!-- Brand -->
       <div>
-        <div class="footer-brand-name">NCES EduLocator</div>
+        <div class="footer-brand-name">PixelFix</div>
         <p class="footer-brand-desc">
-          A public resource of the National Center for Education Statistics (NCES),
-          part of the U.S. Department of Education's Institute of Education Sciences.
-          Data drawn from CCD, PSS, and IPEDS surveys — updated annually.
+          An unofficial redesign concept of the NCES EduLocator interface. Not affiliated with NCES, IES or the U.S. Department of Education. Sample data only.
         </p>
         <div class="footer-seal">
-          <i class="fas fa-landmark" aria-hidden="true"></i>
-          <span>NCES · IES · U.S. Dept. of Education</span>
+          <i class="fas fa-pen-ruler" aria-hidden="true"></i>
+          <span>Unofficial concept &middot; not affiliated with NCES</span>
         </div>
       </div>
 
-      <!-- NCES Data Tools -->
+      <!-- External: official NCES tools -->
       <div>
-        <div class="footer-col-title">NCES Data Tools</div>
+        <div class="footer-col-title">Official NCES tools (external)</div>
         <ul class="footer-links">
           <li><a href="https://nces.ed.gov/collegenavigator/" target="_blank" rel="noopener noreferrer">College Navigator</a></li>
           <li><a href="https://nces.ed.gov/ccd/elsi/" target="_blank" rel="noopener noreferrer">Elementary/Secondary Info System</a></li>
@@ -642,9 +576,9 @@
         </ul>
       </div>
 
-      <!-- Surveys & Programs -->
+      <!-- External: official NCES surveys -->
       <div>
-        <div class="footer-col-title">Surveys &amp; Programs</div>
+        <div class="footer-col-title">Official NCES surveys (external)</div>
         <ul class="footer-links">
           <li><a href="https://nces.ed.gov/ccd/" target="_blank" rel="noopener noreferrer">Common Core of Data (CCD)</a></li>
           <li><a href="https://nces.ed.gov/pss/" target="_blank" rel="noopener noreferrer">Private School Survey (PSS)</a></li>
@@ -655,18 +589,13 @@
         </ul>
       </div>
 
-      <!-- Policies & Agency -->
+      <!-- About this project -->
       <div>
-        <div class="footer-col-title">Policies &amp; Agency</div>
+        <div class="footer-col-title">About this project</div>
         <ul class="footer-links">
-          <li><a href="https://nces.ed.gov/national-center-education-statistics-nces/about" target="_blank" rel="noopener noreferrer">About NCES</a></li>
-          <li><a href="https://ies.ed.gov/" target="_blank" rel="noopener noreferrer">IES — Institute of Education Sciences</a></li>
-          <li><a href="https://www.ed.gov/" target="_blank" rel="noopener noreferrer">U.S. Department of Education</a></li>
-          <li><a href="https://nces.ed.gov/about/disclaimer" target="_blank" rel="noopener noreferrer">Disclaimer &amp; Policies</a></li>
-          <li><a href="https://www.ed.gov/laws-and-policy/civil-rights-laws/section-508" target="_blank" rel="noopener noreferrer">Accessibility / Section 508</a></li>
-          <li><a href="https://www.ed.gov/foia" target="_blank" rel="noopener noreferrer">FOIA Requests</a></li>
-          <li><a href="https://nces.ed.gov/about/contactus.asp" target="_blank" rel="noopener noreferrer">Contact NCES</a></li>
-          <li><a href="https://www.usa.gov/" target="_blank" rel="noopener noreferrer">USA.gov</a></li>
+          <li><a href="https://github.com/onkardamal/PixelFix" target="_blank" rel="noopener noreferrer">Source on GitHub</a></li>
+          <li><a href="https://nces.ed.gov/globallocator/" target="_blank" rel="noopener noreferrer">Original NCES locator (reference)</a></li>
+          <li><a href="https://designsystem.digital.gov/" target="_blank" rel="noopener noreferrer">USWDS (design inspiration)</a></li>
         </ul>
       </div>
     </div>
@@ -674,14 +603,12 @@
     <!-- Bottom bar -->
     <div class="footer-bottom">
       <span>
-        &copy; 2024 National Center for Education Statistics (NCES) &mdash;
-        U.S. Department of Education, Institute of Education Sciences &mdash;
-        400 Maryland Ave SW, Washington, D.C. 20202
+        PixelFix &mdash; independent design exercise. NCES names and public links belong to their owners.
       </span>
       <div class="footer-credits">
         <span>Fonts: <a href="https://fonts.google.com/specimen/Merriweather" target="_blank" rel="noopener">Merriweather</a> &amp; <a href="https://fonts.google.com/specimen/Public+Sans" target="_blank" rel="noopener">Public Sans</a> (OFL)</span>
         <span>Icons: <a href="https://fontawesome.com" target="_blank" rel="noopener">Font Awesome 6 Free</a> (CC BY 4.0)</span>
-        <span>Section 508 Compliant</span>
+        <span>Built with ARIA labels and keyboard support</span>
         <span>This is a demonstration redesign — not an official NCES publication</span>
       </div>
     </div>

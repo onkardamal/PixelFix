@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Replace this with your production sitemap URL
-Sitemap: https://example.com/sitemap.xml
+Sitemap: https://pixel-fix.vercel.app/sitemap.xml

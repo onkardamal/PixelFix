@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════
    EduLocator  ·  script.js
-   National Center for Education Statistics — Global Locator
-   Handcrafted, official-feel, interaction-rich
+   PixelFix: unofficial redesign concept of the NCES Global Locator
+   Sample data only; not affiliated with NCES
 ═══════════════════════════════════════════════════════════ */
 
 'use strict';
@@ -363,8 +363,8 @@ function bindListeners() {
     bannerToggle.addEventListener('click', () => {
       bannerPanel.classList.toggle('open');
       bannerToggle.textContent = bannerPanel.classList.contains('open')
-        ? "Here's how you know ▴"
-        : "Here's how you know ▾";
+        ? "About this demo ▴"
+        : "About this demo ▾";
     });
   }
 
@@ -1034,7 +1034,7 @@ function exportCSV() {
   const url  = URL.createObjectURL(blob);
   const a    = document.createElement('a');
   a.href     = url;
-  a.download = `nces-institutions-${new Date().toISOString().slice(0,10)}.csv`;
+  a.download = `pixelfix-sample-institutions-${new Date().toISOString().slice(0,10)}.csv`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
@@ -1212,7 +1212,7 @@ function openModal(id) {
       </div>
       <div class="modal-actions">
         ${inst.web ? `<a href="${esc(inst.web)}" target="_blank" rel="noopener noreferrer" class="modal-btn-primary">
-          <i class="fas fa-external-link-alt"></i> Visit Official Website
+          <i class="fas fa-external-link-alt"></i> Visit Institution Website
         </a>` : ''}
         <button class="modal-btn-secondary" onclick="toggleCompare(${inst.id});closeModal();">
           <i class="fas ${compareSet.has(inst.id) ? 'fa-minus' : 'fa-plus'}"></i>

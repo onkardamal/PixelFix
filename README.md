@@ -1,143 +1,71 @@
-# NCES EduLocator Redesign
+# PixelFix: NCES EduLocator Redesign
 
-A complete front-end redesign of the NCES Global Locator experience using only **HTML, CSS, and Vanilla JavaScript**.
+An independent front-end redesign of the NCES locator experience, built with plain **HTML, CSS and vanilla JavaScript**. No framework, no build step, no backend.
 
-This project focuses on:
-- modern UI/UX
-- official government visual tone (USWDS-inspired)
-- interactive search and filtering
-- clean code structure for judging and maintainability
+> **This is a design exercise. It is not an NCES or U.S. government website, it is not affiliated with NCES, and it does not use official NCES data.** The records in the demo are a small hand-written sample.
+
+Live demo: https://pixel-fix.vercel.app
 
 ---
 
-## Project Goals
+## What it demonstrates
 
-- Redesign the original NCES Global Locator interface
-- Keep it fully front-end (no backend/CMS/frameworks)
-- Improve usability, accessibility, and visual design
-- Make it deployment-ready for static hosting
+- A USWDS-inspired visual style.
+- Search with autocomplete, plus filters for state and institution type.
+- An interactive state tile map that filters results.
+- Grid, list and sortable table views, with sticky filters and pagination.
+- Side-by-side comparison of up to 3 institutions.
+- CSV export of the visible results.
+- Recent searches stored in `localStorage` (key `el_recent`).
+- A print-friendly results view.
+- Keyboard support: `/` focuses search, `?` opens the shortcut help, `Esc` closes dialogs.
+- ARIA roles, labels and dialog semantics on interactive regions.
 
----
+## Data
 
-## Tech Stack
+All records live in the `INSTITUTIONS` array in `script.js`. It holds 75 hand-written entries across 24 states: 30 colleges, 20 public schools and 25 private schools. Nothing is fetched from NCES or any API.
 
-- **HTML5**
-- **CSS3** (custom properties, grid/flex, responsive layout)
-- **Vanilla JavaScript (ES6+)**
-- **Font Awesome 6** (CDN icons)
-- **Google Fonts** (`Merriweather`, `Public Sans`)
+The counts shown in the hero, the stats bar and the about section are taken from this sample (for example 20 public schools, 24 states, and 865,980 students as the sum of the sample's enrollment values). They are not national figures. The enrollment values were entered by hand and have not been checked against NCES.
 
-No React, Angular, Vue, or backend dependencies are used.
+## Tech stack
 
----
+- HTML5
+- CSS3 (custom properties, grid and flexbox, responsive layout)
+- Vanilla JavaScript (ES6+)
+- Font Awesome 6 Free (CDN icons)
+- Google Fonts: Merriweather and Public Sans
 
-## Features
+## Project structure
 
-- Official-style gov header and visual hierarchy
-- Real-time search and filtering
-- Autocomplete for institution name
-- Browse by state (interactive cartogram)
-- Type tabs (All / College / Public / Private)
-- Grid, list, and table views
-- Side-by-side institution comparison
-- Recent searches (`localStorage`)
-- CSV export of visible results
-- Keyboard shortcuts help modal
-- Print-friendly result view
-- Sticky filters + smooth pagination
-- Responsive desktop-focused layout
-- Accessibility enhancements (ARIA labels, dialog semantics, keyboard support)
-
----
-
-## Project Structure
-
-```text
-PixelFix/
-├── index.html
-├── styles.css
-├── script.js
-├── favicon.svg
-├── site.webmanifest
-├── robots.txt
-├── sitemap.xml
-└── README.md
+```
+index.html          Markup, page metadata
+styles.css          Styles
+script.js           Sample data, search, filters, map, compare, export
+favicon.svg
+site.webmanifest
+robots.txt
+sitemap.xml
 ```
 
----
-
-## Run Locally
-
-### Option 1: Python HTTP server
+## Run locally
 
 ```bash
 python -m http.server 5500
 ```
 
-Then open:
-
-`http://localhost:5500`
-
-### Option 2: VS Code Live Server
-
-- Open folder in VS Code / Cursor
-- Right-click `index.html`
-- Choose **Open with Live Server**
-
----
+Then open http://localhost:5500. VS Code Live Server also works.
 
 ## Deployment
 
-This is a static front-end app. You can deploy to:
-- GitHub Pages
-- Netlify
-- Vercel (static)
-- Firebase Hosting
-- Any static web server
-
----
-
-## Pre-Launch Checklist
-
-Before going live, update placeholder production URLs in:
-
-1. `index.html`
-   - `canonical` link
-   - Open Graph `og:url`, `og:image`
-   - Twitter `twitter:image`
-   - JSON-LD `url`
-
-2. `robots.txt`
-   - sitemap URL
-
-3. `sitemap.xml`
-   - `<loc>` URL
-
-Also ensure `og-image.png` exists at your production URL.
-
----
-
-## Accessibility Notes
-
-- Uses ARIA roles/labels for interactive regions
-- Modal dialogs are keyboard-dismissible (`Esc`)
-- Search shortcut: `/`
-- Keyboard help shortcut: `?`
-- Focus and state indicators included for controls
-
----
+The site is static and works on any static host. The deployed URL, https://pixel-fix.vercel.app/, appears in three files: `index.html` (canonical link, Open Graph URL and JSON-LD), `robots.txt` (sitemap line) and `sitemap.xml`. If you host it elsewhere, update those three files. There is no `og-image.png` in the repository, so no Open Graph image is declared.
 
 ## Credits
 
-- NCES reference: [https://nces.ed.gov/globallocator/](https://nces.ed.gov/globallocator/)
-- USWDS inspiration: [https://designsystem.digital.gov/](https://designsystem.digital.gov/)
-- Fonts: Google Fonts (`Merriweather`, `Public Sans`)
+- NCES reference: https://nces.ed.gov/globallocator/
+- USWDS inspiration: https://designsystem.digital.gov/
+- Fonts: Google Fonts (Merriweather, Public Sans)
 - Icons: Font Awesome Free
-
----
 
 ## Disclaimer
 
-This project is a **design/development redesign submission** and demonstration build.
-It is **not an official NCES government publication**.
-
+PixelFix is a design and development demonstration. It is not an official NCES publication. NCES and related names belong to their owners.
