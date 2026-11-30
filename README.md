@@ -1,31 +1,16 @@
-<p align="center"><img src="./assets/readme-banner.svg" alt="PixelFix: an unofficial front-end redesign of the NCES EduLocator, on sample data" width="100%"></p>
+<p align="center"><img src="./assets/readme-banner.svg" alt="PixelFix: unofficial redesign concept. A front-end redesign of the NCES EduLocator, on sample data" width="100%"></p>
+
+<p align="center"><a href="https://pixel-fix.vercel.app"><img alt="Live demo: pixel-fix.vercel.app" src="https://img.shields.io/badge/Live%20demo-pixel--fix.vercel.app-111A2E?style=flat-square&labelColor=0B1220"></a></p>
 
 PixelFix is an independent front-end redesign of the NCES EduLocator search experience, built with plain HTML, CSS and vanilla JavaScript. There is no framework, no build step and no backend.
 
-**Status:** personal design exercise. Live demo: [pixel-fix.vercel.app](https://pixel-fix.vercel.app)
+> **Status:** personal design exercise. It is not an NCES or U.S. government website, it is not affiliated with NCES, and it does not use official NCES data. The demo shows 75 hand-written sample records.
 
-[![Live demo](https://img.shields.io/badge/live%20demo-pixel--fix.vercel.app-22D3EE)](https://pixel-fix.vercel.app)
-
-> **This is a design exercise. It is not an NCES or U.S. government website, it is not affiliated with NCES, and it does not use official NCES data.** The records in the demo are a small hand-written sample.
-
-## Contents
-
-- [Problem](#problem)
-- [Features](#features)
-- [Architecture](#architecture)
-- [Tech stack](#tech-stack)
-- [Demo](#demo)
-- [Getting started](#getting-started)
-- [Testing](#testing)
-- [Known limitations](#known-limitations)
-- [Security](#security)
-- [Contributing](#contributing)
-- [License](#license)
-- [Acknowledgments](#acknowledgments)
+[Problem](#problem) · [Features](#features) · [Architecture](#architecture) · [Tech stack](#tech-stack) · [Demo](#demo) · [Getting started](#getting-started) · [Testing](#testing) · [Known limitations](#known-limitations) · [Security](#security) · [Contributing](#contributing) · [License](#license) · [Acknowledgments](#acknowledgments)
 
 ## Problem
 
-The [NCES school and college locator](https://nces.ed.gov/globallocator/) is a search tool for finding schools and colleges. PixelFix explores how that kind of locator could look and behave with a modern, accessible, USWDS-inspired interface. It is a front-end concept only and does not replace or connect to the real service.
+The [NCES school and college locator](https://nces.ed.gov/globallocator/) is a search tool for finding schools and colleges. PixelFix explores how that kind of locator could look and behave with a modern, USWDS-inspired interface. It is a front-end concept only and does not replace or connect to the real service.
 
 ## Features
 
@@ -42,33 +27,30 @@ The [NCES school and college locator](https://nces.ed.gov/globallocator/) is a s
 - CSV export of the current results.
 - A print-friendly results view.
 
-**Usability and accessibility**
+**Keyboard and screen-reader support**
 - Recent searches stored in `localStorage` (key `el_recent`).
-- Keyboard support: `/` focuses search, `?` opens the shortcut help, `Esc` closes dialogs.
-- ARIA roles, labels and dialog semantics on interactive regions.
+- Keyboard shortcuts: `/` focuses search, `?` opens the shortcut help, `Esc` closes dialogs.
+- ARIA roles, labels and dialog semantics on interactive regions. The interface has not had a formal accessibility audit.
 
 ## Architecture
 
 ```mermaid
-flowchart LR
-  HTML["index.html<br/>markup, ARIA, metadata"] --> JS["script.js"]
-  CSS["styles.css<br/>layout, print styles"] --> HTML
-  JS --> DATA["INSTITUTIONS<br/>75 sample records"]
-  UI["Search inputs and type tabs"] --> SEARCH["runSearch<br/>filter and sort"]
+flowchart TD
+  UI["Search inputs and type tabs"] --> SEARCH
+  DATA["INSTITUTIONS<br/>75 sample records"] --> SEARCH
   MAP["renderStateCartogram<br/>filterByState"] --> SEARCH
-  DATA --> SEARCH
-  SEARCH --> HASH["saveHashState<br/>URL hash"]
-  SEARCH --> REC["saveRecent<br/>localStorage el_recent"]
+  SEARCH["runSearch<br/>filter and sort"] --> REC["saveRecent<br/>localStorage el_recent"]
   SEARCH --> RES["renderResults"]
+  SEARCH --> HASH["saveHashState<br/>URL hash"]
+  SEARCH --> CSV["exportCSV<br/>CSV download"]
   RES --> VIEWS["gridCard, listCard,<br/>renderTableView"]
   RES --> DETAIL["openModal<br/>detail dialog"]
   RES --> CMP["toggleCompare<br/>openCompareModal"]
-  SEARCH --> CSV["exportCSV<br/>CSV download"]
 ```
 
 - `index.html` holds the markup, ARIA attributes and page metadata. It loads `styles.css` and `script.js`, plus a small inline script that fills the hero state dropdown.
 - `script.js` contains the `STATES` list, the `STATE_GRID` tile-map positions and the `INSTITUTIONS` sample array. A `DOMContentLoaded` handler wires up the controls, restores any URL-hash search (`loadHashState`) and runs the first search.
-- `runSearch` filters and sorts `INSTITUTIONS` into the current result set, then calls `renderResults`, which renders the grid (`gridCard`), list (`listCard`) or table (`renderTableView`) view. `sortTable` re-sorts the table by column.
+- `runSearch` filters and sorts `INSTITUTIONS` into the current result set, then calls `renderResults`, which renders the grid (`gridCard`), list (`listCard`) or table (`renderTableView`) view. `sortTable` re-sorts the table by column. The Export button calls `exportCSV`, which downloads the current result set.
 - Comparison (`toggleCompare`, `openCompareModal`), CSV export (`exportCSV`), recent searches (`saveRecent`, `renderRecentSearches`) and printing (`window.print()`) all run in the browser.
 - `styles.css` holds all styles, including sticky filters and an `@media print` block.
 
@@ -118,7 +100,7 @@ python -m http.server 5500
 
 Then open http://localhost:5500. VS Code Live Server also works. There is nothing to install or configure.
 
-**Deploy:** the site is static and works on any static host. The deployed URL, https://pixel-fix.vercel.app/, appears in three files: `index.html` (canonical link, Open Graph URL and JSON-LD), `robots.txt` (sitemap line) and `sitemap.xml`. If you host it elsewhere, update those three files. There is no `og-image.png` in the repository, so no Open Graph image is declared.
+**Deploy:** the site is static and works on any static host. The deployed URL appears in three files: `index.html` (canonical link, Open Graph URL and JSON-LD), `robots.txt` (sitemap line) and `sitemap.xml`. If you host it elsewhere, update those three files. There is no `og-image.png` in the repository, so no Open Graph image is declared.
 
 ## Testing
 
@@ -138,7 +120,7 @@ None of this covers cross-browser behavior or a formal accessibility audit.
 ## Known limitations
 
 - The data is a 75-record hand-written sample, not official NCES data, and the on-page counts describe only that sample.
-- The ZIP radius filter is simplified: it treats institutions sharing the same 3-digit ZIP prefix as nearby, so it is not a real distance search.
+- The ZIP radius filter is a rough ZIP-prefix heuristic, not a distance calculation. It applies only when both a ZIP code and a radius are chosen. `zipInRadius` in `script.js` keeps institutions whose ZIP code starts with the same digits as the entered ZIP: the first 2 digits for the 10, 25 and 50 mile options, and the first 3 digits for 100 miles. The larger radius therefore gives the narrower match.
 - Recent searches are stored only in the current browser's `localStorage`.
 - No automated tests.
 
